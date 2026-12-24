@@ -1,0 +1,16 @@
+{
+  "name": "remotion-repro",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "setup": "npm install && npm install --prefix v531 && npm install --prefix v551 && node scripts/make-media.mjs && node scripts/build.mjs",
+    "video": "node scripts/measure-video.mjs 531 && node scripts/measure-video.mjs 551",
+    "audio": "for v in 531 551; do for r in 1 1.25; do node scripts/measure-audio.mjs $v html5 $r 3; done; done",
+    "latency": "node scripts/measure-latency.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "playwright-core": "1.66.1"
+  }
+}
